@@ -1,0 +1,14 @@
+- name: Creacion de grupo 
+  ansible.builtin.group:
+    name: grupo1
+    state: present
+
+- name: Crear usuario y agregarlo al grupo
+  ansible.builtin.user:
+    name: inarvaez
+    comment: Ivan Narvaez
+    groups: grupo1
+    uid: 1040
+    append: true
+    create_home: true
+    shell: /bin/bash

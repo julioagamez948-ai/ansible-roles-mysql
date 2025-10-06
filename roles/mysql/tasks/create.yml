@@ -1,0 +1,50 @@
+---
+# =======================================================
+# Rol: MySQL - Versión compatible con MySQL 8.4 / 9.0
+# =======================================================
+
+- name: Instalar dependencias de MySQL
+  apt:
+    name: "{{ item }}"
+    state: present
+    update_cache: yes
+  loop:
+    - mysql-server
+    - python3-pymysql
+
+- name: Asegurar que MySQL esté iniciado y habilitado
+  service:
+    name: mysql
+    state: started
+    enabled: yes
+
+# =======================================================
+# Crear usuario remoto con acceso total mediante comando SQL
+# =======================================================
+
+- name: Crear usuario remoto administrador
+  command: >
+    mysql -S /var/run/mysqld/mysqld.sock -e
+    "CREATE USER IF NOT EXISTS '{{ mysql_user }}'@'{{ mysql_remote_host }}' IDENTIFIED BY '{{ mysql_user_password }}';
+     GRANT ALL PRIVILEGES ON *.* TO '{{ mysql_user }}'@'{{ mysql_remote_host }}' WITH GRANT OPTION;
+     FLUSH PRIVILEGES;"
+  become: yes
+
+# =======================================================
+# Configurar MySQL para aceptar conexiones remotas
+# =======================================================
+
+- name: Permitir conexiones remotas en MySQL
+  lineinfile:
+    path: /etc/mysql/mysql.conf.d/mysqld.cnf
+    regexp: '^bind-address'
+    line: 'bind-address = 0.0.0.0'
+
+# =======================================================
+# Reiniciar servicio MySQL para aplicar cambios
+# =======================================================
+
+- name: Reiniciar servicio MySQL
+  service:
+    name: mysql
+    state: restarted

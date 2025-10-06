@@ -1,0 +1,5 @@
+---
+- hosts: srvweb01
+  gather_facts: yes
+  roles:
+    - usuarios

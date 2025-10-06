@@ -1,0 +1,3 @@
+- import_tasks: '{{ usuarios_action }}.yml'
+  tags:
+    - usuarios

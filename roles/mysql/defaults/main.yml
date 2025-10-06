@@ -1,0 +1,5 @@
+---
+mysql_root_password: "admin123"
+mysql_user: "admin"
+mysql_user_password: "admin123"
+mysql_remote_host: "%"

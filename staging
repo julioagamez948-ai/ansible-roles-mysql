@@ -1,0 +1,9 @@
+localhost
+[srvweb01]
+192.168.1.59
+[srvdatabase]
+10.10.10.40
+10.10.10.36
+[myhosts]
+192.168.1.59 ansible_user=cliente ansible_password=123 ansible_become_password=123
+
